@@ -722,6 +722,7 @@ if __name__ == "__main__":
         #     "default": GeneralLlm(
         #         model="openrouter/anthropic/claude-opus-5.5",
         #         temperature=0.3,
+                  max_tokens=2000,
         #         timeout=160,
         #         allowed_tries=2,
         #     ),
