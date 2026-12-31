@@ -720,7 +720,7 @@ if __name__ == "__main__":
         extra_metadata_in_explanation=True,
          llms={
              "default": GeneralLlm(
-                 model=("openrouter/nvidia/nemotron-3.5-lightning:free" if run_mode == "test_questions" else "openrouter/anthropic/claude-opus-5.5"),
+                 model="openrouter/openai/gpt-4o-mini",
                  temperature=0.3,
                  max_tokens=2000,
                  timeout=160,
@@ -728,7 +728,7 @@ if __name__ == "__main__":
              ),
              "summarizer": "openrouter/nvidia/nemotron-3.5-lightning:free",
              "researcher": "openrouter/nvidia/nemotron-3.5-lightning:free",
-             "parser": "openrouter/nvidia/nemotron-3.5-lightning:free",
+             "parser": "openrouter/openai/gpt-4o-mini",
          },
     )
 
