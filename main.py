@@ -726,9 +726,9 @@ if __name__ == "__main__":
                  timeout=160,
                  allowed_tries=2,
              ),
-             "summarizer": "openrouter/anthropic/claude-haiku-5.5",
-             "researcher": "asknews/news-summaries",
-             "parser": "openrouter/anthropic/claude-haiku-5.5",
+             "summarizer": "openrouter/free",
+             "researcher": "openrouter/free",
+             "parser": "openrouter/free",
          },
     )
 
