@@ -726,9 +726,9 @@ if __name__ == "__main__":
                  timeout=160,
                  allowed_tries=2,
              ),
-             "summarizer": "openrouter/free",
-             "researcher": "openrouter/free",
-             "parser": "openrouter/free",
+             "summarizer": "openrouter/nvidia/nemotron-3.5-lightning:free",
+             "researcher": "openrouter/nvidia/nemotron-3.5-lightning:free",
+             "parser": "openrouter/nvidia/nemotron-3.5-lightning:free",
          },
     )
 
