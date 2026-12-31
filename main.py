@@ -712,15 +712,15 @@ if __name__ == "__main__":
     # uncomment and edit to pin specific models.
     template_bot = SpringTemplateBot2027(
         research_reports_per_question=1,
-        predictions_per_research_report=5,
-        use_research_summary_to_forecast=False,
+        predictions_per_research_report=1 if run_mode == "test_questions" else 3,
+        use_research_summary_to_forecast=True,
         publish_reports_to_metaculus=publish_to_metaculus,
         folder_to_save_reports_to=None,
         skip_previously_forecasted_questions=True,
         extra_metadata_in_explanation=True,
          llms={
              "default": GeneralLlm(
-                 model="openrouter/anthropic/claude-opus-5.5",
+                 model=("openrouter/nvidia/nemotron-3.5-lightning:free" if run_mode == "test_questions" else "openrouter/anthropic/claude-opus-5.5"),
                  temperature=0.3,
                  max_tokens=2000,
                  timeout=160,
