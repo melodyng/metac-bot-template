@@ -724,11 +724,11 @@ if __name__ == "__main__":
                  temperature=0.3,
                  max_tokens=2000,
                  timeout=160,
-                 allowed_tries=2,
+                 allowed_tries=5,
              ),
-             "summarizer": "gemini/gemini-3.5-flash-lite",
-             "researcher": "gemini/gemini-3.5-flash-lite",
-             "parser": "gemini/gemini-3.5-flash-lite",
+             "summarizer": GeneralLlm(model="gemini/gemini-3.1-flash-lite", allowed_tries=5,),
+             "researcher": GeneralLlm(model="gemini/gemini-3.1-flash-lite", allowed_tries=5,),
+             "parser": GeneralLlm(model="gemini/gemini-3.1-flash-lite", allowed_tries=5,),
          },
     )
 
