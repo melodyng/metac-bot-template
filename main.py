@@ -720,15 +720,15 @@ if __name__ == "__main__":
         extra_metadata_in_explanation=True,
          llms={
              "default": GeneralLlm(
-                 model="gemini/gemini-2.5-pro",
+                 model="gemini/gemini-3.5-flash-lite",
                  temperature=0.3,
                  max_tokens=2000,
                  timeout=160,
                  allowed_tries=2,
              ),
-             "summarizer": "gemini/gemini-2.5-flash",
-             "researcher": "gemini/gemini-2.5-flash",
-             "parser": "gemini/gemini-2.5-flash",
+             "summarizer": "gemini/gemini-3.5-flash-lite",
+             "researcher": "gemini/gemini-3.5-flash-lite",
+             "parser": "gemini/gemini-3.5-flash-lite",
          },
     )
 
