@@ -720,15 +720,15 @@ if __name__ == "__main__":
         extra_metadata_in_explanation=True,
          llms={
              "default": GeneralLlm(
-                 model="openrouter/openai/gpt-4o-mini",
+                 model="gemini/gemini-2.5-pro",
                  temperature=0.3,
                  max_tokens=2000,
                  timeout=160,
                  allowed_tries=2,
              ),
-             "summarizer": "openrouter/nvidia/nemotron-3.5-lightning:free",
-             "researcher": "openrouter/nvidia/nemotron-3.5-lightning:free",
-             "parser": "openrouter/openai/gpt-4o-mini",
+             "summarizer": "gemini/gemini-2.5-flash",
+             "researcher": "gemini/gemini-2.5-flash",
+             "parser": "gemini/gemini-2.5-flash",
          },
     )
 
