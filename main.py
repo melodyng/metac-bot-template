@@ -45,6 +45,14 @@ from integrations.keenable_searcher import KeenableSearcher
 dotenv.load_dotenv()
 logger = logging.getLogger(__name__)
 
+def bayesian_odds_update(prior: float, likelihood_ratios: list[float]) -> float:
+    p = min(max(prior, 0.005), 0.995)
+    log_odds = math.log(p / (1.0 - p))
+    for lr in likelihood_ratios:
+        clamped_lr = min(max(float(lr), 0.1), 10.0)
+        log_odds += math.log(clamped_lr)
+    updated = 1.0 / (1.0 + math.exp(-log_odds))
+    return min(max(updated, 0.01), 0.99)
 
 class SpringTemplateBot2027(ForecastBot):
     """
@@ -227,6 +235,11 @@ class SpringTemplateBot2027(ForecastBot):
             You write your rationale remembering that good forecasters put extra weight on the status quo outcome since the world changes slowly most of the time.
             {self._get_conditional_disclaimer_if_necessary(question)}
 
+            Before your final line, include one JSON block with a base-rate prior (0.01 to 0.99) and 2 to 4 independent likelihood ratios (0.1 to 10.0):
+            ```json
+            {{"prior": 0.35, "lrs": [1.4, 0.8]}}
+            ```
+
             The last thing you write is your final answer as: "Probability: ZZ%", 0-100
             """
         )
@@ -254,6 +267,17 @@ class SpringTemplateBot2027(ForecastBot):
             additional_instructions=parsing_instructions,
         )
         decimal_pred = max(0.01, min(0.99, binary_prediction.prediction_in_decimal))
+
+        match = re.search(r'\{\s*"prior"\s*:.*?\}', reasoning, re.DOTALL)
+        if match:
+            try:
+                data = json.loads(match.group(0))
+                decimal_pred = bayesian_odds_update(
+                    prior=float(data["prior"]),
+                    likelihood_ratios=data.get("lrs", []),
+                )
+            except (ValueError, KeyError, TypeError, json.JSONDecodeError):
+                pass
 
         logger.info(
             f"Forecasted URL {question.page_url} with prediction: {decimal_pred}."
